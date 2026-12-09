@@ -1,0 +1,183 @@
+/* 全体の背景と文字の基本設定 */
+body {
+    font-family: sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    margin: 0;
+}
+
+/* 上部バー */
+header {
+    background-color: #ffffff;
+    padding: 16px 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 20px;
+    color: #2563eb;
+}
+
+.user-name {
+    font-size: 14px;
+    color: #64748b;
+    font-weight: bold;
+}
+
+/* メインエリア */
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+/* アイコンを並べるグリッド */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+}
+
+/* 各アイコンのカード */
+.menu-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: bold;
+    font-size: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    transition: transform 0.15s;
+}
+
+.menu-card:hover {
+    transform: translateY(-2px);
+}
+
+.menu-card.disabled {
+    opacity: 0.5;
+}
+
+/* アイコンの四角い枠 */
+.icon-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.icon-box.blue {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.icon-box.gray {
+    background-color: #e2e8f0;
+    color: #64748b;
+}
+
+/* --- ここから学習画面（study.html）用の追加デザイン --- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.quiz-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.word-display {
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  margin: 24px 0;
+  color: #1e293b;
+}
+
+.choices-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.choice-btn {
+  background-color: #f1f5f9;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.choice-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.result-box {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #f8fafc;
+}
+
+.next-btn {
+  margin-top: 16px;
+  width: 100%;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* --- 難易度切り替えボタン用のデザイン --- */
+.level-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.level-btn {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #e2e8f0;
+  background-color: #ffffff;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #64748b;
+}
+
+.level-btn.active {
+  border-color: #2563eb;
+  background-color: #dbeafe;
+  color: #2563eb;
+}

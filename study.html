@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우리 말 학습 - URI PORTAL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>URI PORTAL</h1>
+    <span class="user-name">학생1</span>
+  </header>
+
+  <main>
+    <a href="index.html" class="back-link">← 돌아가기</a>
+
+    <!-- ① 最初に表示されるスタート画面（難易度選択） -->
+    <div class="quiz-card" id="start-screen">
+      <h2 style="text-align: center; margin-top: 0;">난이도 선택 (難易度を選択)</h2>
+      <p id="loading-msg" style="text-align: center; color: #64748b;">データベースから単語を読み込み中...</p>
+      
+      <div id="level-buttons" style="display: none; flex-direction: column; gap: 12px; margin-top: 20px;">
+        <button class="choice-btn" onclick="startQuiz('すべて')">すべて (전체)</button>
+        <button class="choice-btn" onclick="startQuiz('初級')">初級 (초급)</button>
+        <button class="choice-btn" onclick="startQuiz('中級')">中級 (중급)</button>
+        <button class="choice-btn" onclick="startQuiz('上級')">上級 (상급)</button>
+      </div>
+    </div>
+
+    <!-- ② 難易度を選んだ後に表示される問題画面（最初は隠しておく） -->
+    <div class="quiz-card" id="quiz-area" style="display: none;">
+      <div id="progress"></div>
+      <div id="question-word" class="word-display"></div>
+
+      <!-- 4択ボタンが入る場所 -->
+      <div id="choices" class="choices-grid"></div>
+
+      <!-- 正誤判定と次へボタンが入る場所 -->
+      <div id="result-area" class="result-box" style="display: none;">
+        <p id="judge-text" style="font-weight: bold; font-size: 18px; margin: 0 0 12px 0;"></p>
+        <button class="next-btn" onclick="nextQuestion()">다음 문제 (次の問題)</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="study.js"></script>
+</body>
+</html>
