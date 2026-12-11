@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBRVYFUK_aENlbf69V_uUukSVhIZ836I0o",
@@ -30,10 +30,20 @@ uploadBtn.addEventListener("click", async () => {
 
   uploadBtn.disabled = true;
   statusMsg.style.color = "#2563eb";
-  statusMsg.textContent = "データを解析して登録中...";
+  statusMsg.textContent = "既存データを確認して登録中...";
 
   try {
-    // ファイルをテキストとして読み込み、Excel保存時のBOM（不要な先頭制御文字）を除去
+    // 1. すでに登録されている単語一覧をFirebaseから取得
+    const snapshot = await getDocs(collection(db, "word"));
+    const existingWords = new Set();
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+      if (data.korean) {
+        existingWords.add(data.korean.trim());
+      }
+    });
+
+    // 2. CSVファイルを読み込み
     const rawText = await file.text();
     const cleanText = rawText.replace(/^\uFEFF/, "");
     const lines = cleanText.split(/\r?\n/).filter((line) => line.trim() !== "");
@@ -42,17 +52,22 @@ uploadBtn.addEventListener("click", async () => {
       throw new Error("CSVファイルの中身が空です。");
     }
 
-    // 1行目がヘッダー（korean,answer,...）の場合はスキップする
     const firstCols = lines[0].split(",").map((c) => c.trim().toLowerCase());
     const startIndex = (firstCols[0] === "korean" && firstCols[1] === "answer") ? 1 : 0;
 
     let successCount = 0;
+    let skipCount = 0;
 
     for (let i = startIndex; i < lines.length; i++) {
       const cols = lines[i].split(",").map((c) => c.trim());
 
-      // 6列（単語・正解・選択肢1〜4）揃っている行のみ登録
       if (cols.length >= 6 && cols[0] && cols[1]) {
+        // すでに同じ単語が登録されていればスキップ
+        if (existingWords.has(cols[0])) {
+          skipCount++;
+          continue;
+        }
+
         const wordData = {
           korean: cols[0],
           answer: cols[1],
@@ -61,12 +76,13 @@ uploadBtn.addEventListener("click", async () => {
         };
 
         await addDoc(collection(db, "word"), wordData);
+        existingWords.add(cols[0]);
         successCount++;
       }
     }
 
     statusMsg.style.color = "#16a34a";
-    statusMsg.textContent = `✅ 「${selectedLevel}」として ${successCount} 問の登録が完了しました！`;
+    statusMsg.textContent = `✅ 「${selectedLevel}」として ${successCount} 問を新規登録しました（重複スキップ: ${skipCount} 問）`;
     fileInput.value = "";
   } catch (error) {
     console.error("一括登録エラー:", error);
